@@ -25,7 +25,7 @@ function journey(p: number, mobile: boolean): Scene {
   const set = smooth(0, 0.8, p); // the sun is fully down by 80% of the way
   const settle = smooth(0, 0.12, p); // leaving the hero: grid and glow calm down
   const sc: Scene = {
-    sunX: 0.78,
+    sunX: lerp(0.7, 0.9, set), // sets on a slant, drifting left to right as it sinks (northern-hemisphere sunset)
     sunY: lerp(0.12, 1.08, set),
     sunR: 0.2,
     horizon: lerp(0.7, 0.78, settle),
@@ -35,7 +35,7 @@ function journey(p: number, mobile: boolean): Scene {
     alpha: lerp(1, 0.66, settle),
     moon: smooth(0.8, 0.97, p), // then the moon comes up
   };
-  return mobile ? { ...sc, sunX: 0.5, sunY: lerp(0.6, 1.08, set), horizon: Math.max(sc.horizon, 0.84), alpha: sc.alpha * 0.75 } : sc;
+  return mobile ? { ...sc, sunX: lerp(0.36, 0.66, set), sunY: lerp(0.6, 1.08, set), horizon: Math.max(sc.horizon, 0.84), alpha: sc.alpha * 0.75 } : sc;
 }
 const progress = () => clamp(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight));
 
@@ -179,7 +179,7 @@ export class Horizon {
     // the moon: a pale crescent rising where the sun went down
     if (s.moon > 0.01) {
       const mr = Math.min(w, h * 1.4) * (this.mobile ? 0.07 : 0.06);
-      const mx = w * (this.mobile ? 0.78 : s.sunX);
+      const mx = w * (this.mobile ? 0.78 : 0.82);
       const my = hy + mr - s.moon * (mr * 2 + h * 0.14);
       ctx.save();
       ctx.beginPath();
