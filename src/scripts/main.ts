@@ -51,6 +51,45 @@ if (canvas) {
 // Home page: one continuous sunset tied to scroll position, then the moon. Other pages: a calm night.
 show($$('[data-chapter]').length ? 'journey' : root.hasAttribute('data-calm') ? 'night' : 'cruise');
 
+/* ---------- dither-in ---------- */
+// 16 masks from a 4x4 Bayer matrix; mask n shows the pixels whose threshold is below n.
+// Each mask cell is 2x2 CSS pixels so the dither reads as a retro pattern, not a blur.
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+let ditherMasks: string[] | null = null;
+function masks() {
+  if (ditherMasks) return ditherMasks;
+  const c = document.createElement('canvas');
+  c.width = c.height = 8;
+  const g = c.getContext('2d')!;
+  ditherMasks = [];
+  for (let n = 0; n <= 16; n++) {
+    g.clearRect(0, 0, 8, 8);
+    g.fillStyle = '#000';
+    BAYER.forEach((t, i) => { if (t < n) g.fillRect((i % 4) * 2, Math.floor(i / 4) * 2, 2, 2); });
+    ditherMasks.push(`url(${c.toDataURL()})`);
+  }
+  return ditherMasks;
+}
+function setMask(el: HTMLElement, m: string) {
+  el.style.setProperty('-webkit-mask-image', m);
+  el.style.setProperty('mask-image', m);
+}
+function ditherIn(el: HTMLElement | null, delay: number, duration = 0.7) {
+  if (!el) return;
+  const m = masks();
+  el.style.opacity = '1';
+  el.style.transform = 'none';
+  el.style.setProperty('-webkit-mask-size', '8px 8px');
+  el.style.setProperty('mask-size', '8px 8px');
+  setMask(el, m[0]);
+  const state = { n: 0 };
+  gsap.to(state, {
+    n: 16, duration, delay, ease: 'none',
+    onUpdate: () => setMask(el, m[Math.round(state.n)]),
+    onComplete: () => { ['-webkit-mask-image', 'mask-image', '-webkit-mask-size', 'mask-size'].forEach((k) => el.style.removeProperty(k)); },
+  });
+}
+
 /* ---------- hero wordmark ---------- */
 const word = $('[data-split-chars]');
 if (word) {
@@ -59,11 +98,10 @@ if (word) {
   word.innerHTML = text.split(' ').map((w) =>
     `<span class="wd" aria-hidden="true">${w.split('').map((c) => `<span class="ch">${c}</span>`).join('')}</span>`).join(' ');
   if (!reduced) {
-    // Transform only, never opacity from 0: the wordmark is the LCP element.
-    gsap.timeline()
-      .from('.hero__mark', { y: 30, scale: 0.92, duration: 1.2, ease: 'expo.out' }, 0)
-      .from('.hero__word .ch', { yPercent: 60, rotateX: -50, duration: 1, ease: 'expo.out', stagger: 0.04 }, 0.05)
-      .to('.hero [data-reveal]', { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08 }, 0.35);
+    // First load: everything in the hero dithers into place (an ordered-dither mask filling in
+    // pixel by pixel), in reading order, with no movement.
+    const order = ['.hero__mark', '.hero__word', ...$$('.hero [data-reveal]')];
+    order.forEach((el, i) => ditherIn(typeof el === 'string' ? $(el) : el, 0.06 + i * 0.12));
     gsap.to('.hero__inner', { yPercent: -12, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   }
 }
