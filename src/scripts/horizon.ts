@@ -179,8 +179,10 @@ export class Horizon {
     // the moon: a pale crescent rising where the sun went down
     if (s.moon > 0.01) {
       const mr = Math.min(w, h * 1.4) * (this.mobile ? 0.07 : 0.06);
-      const mx = w * (this.mobile ? 0.78 : 0.82);
-      const my = hy + mr - s.moon * (mr * 2 + h * 0.14);
+      // It rises on a slant, up and to the right at about 45 degrees, like a real moonrise.
+      const rise = s.moon * (mr * 2 + h * 0.14);
+      const mx = w * (this.mobile ? 0.8 : 0.86) - (mr * 2 + h * 0.14) + rise;
+      const my = hy + mr - rise;
       ctx.save();
       ctx.beginPath();
       ctx.rect(0, 0, w, hy);
