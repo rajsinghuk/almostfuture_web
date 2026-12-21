@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import Signup from '../components/Signup.astro';
+import { site, hosts, socials } from '../data/site';
+
+const people = hosts.map((h) => ({
+  '@type': 'Person',
+  '@id': `${site.url}/about/#${h.id}`,
+  name: h.name.replace(/ "Tez"/, ''),
+  alternateName: h.short,
+  description: h.bio,
+  homeLocation: h.city,
+  sameAs: h.links.map((l) => l.href),
+}));
+const page = { '@type': 'AboutPage', name: 'About Almost Future', url: `${site.url}/about/`, about: { '@id': `${site.url}/#podcast` } };
+---
+<Base title="About Almost Future: the hosts, the format and who it's for" description="Almost Future is a weekly tech and AI podcast hosted by Raj Singh (Toronto) and Tez Chiu (Manchester): an engineer and an entrepreneur on what the week's news means for business and family." schema={[page, ...people]} calm>
+  <article class="page">
+    <div class="page__inner">
+      <p class="kicker">About the show</p>
+      <h1>A weekly podcast on tech, AI and <em>the almost future.</em></h1>
+      <p class="lead">{site.oneLiner}</p>
+
+      <h2>What it is</h2>
+      <p>Almost Future is a weekly, conversational podcast about what is happening in technology, artificial intelligence and cybersecurity, and what it means for business and for the people we care about. Each episode takes three or four of the week's biggest stories and talks them through: how they actually work, who wins and who loses, and what a leader should do next.</p>
+      <p>The tone is closer to two friends with a newspaper open on the table than a news bulletin. Jovial but informed, never too serious, and always useful.</p>
+
+      <h2>Why it's called Almost Future</h2>
+      <p>Every time the future arrives, we're already talking about the next one. Films set in "the future" feel dated the moment the year comes round. The progress bar in our logo is stuck at 97% for the same reason. The tagline says the rest: <em>always almost there.</em></p>
+
+      <h2>The hosts</h2>
+      {hosts.map((h) => (
+        <section id={h.id}>
+          <h3>{h.name}: {h.role.toLowerCase()} ({h.city})</h3>
+          <p>{h.bio}</p>
+          <p><strong>On the show:</strong> {h.brings}</p>
+        </section>
+      ))}
+      <p>Both hosts grew up in the West with Asian cultural roots. Family, duty to elders and children's futures are part of how they read every story.</p>
+
+      <h2>Who it's for</h2>
+      <p>Senior business leaders with influence, not only the C-suite. People who want to grow, who worry about the future of their business, and who also worry about what technology is doing to the people they love: partners, elderly parents, children and society as a whole. We call that the blast radius, and every story comes back to it.</p>
+
+      <h2>How an episode works</h2>
+      <ul>
+        <li><strong>Cold open:</strong> one headline and a raw reaction.</li>
+        <li><strong>Three or four stories:</strong> never seven. Fewer, deeper.</li>
+        <li><strong>Two reads on each:</strong> Raj's engineering read and Tez's entrepreneurial read, then what it means for the people around you.</li>
+        <li><strong>Sometimes, Hype or Here:</strong> a one-word call each. Hype means talked up and not real yet. Here means it's real and already changing business or life.</li>
+      </ul>
+      <p>Episodes run about {site.lengthMinutes} minutes and are published weekly, within a day or two of recording. The first episode is out on {site.launchLabel}.</p>
+
+      <h2>Follow</h2>
+      <ul>{socials.map((s) => <li><a href={s.href} rel="me noopener" target="_blank">{s.name}: {s.handle}</a></li>)}</ul>
+
+      <div class="panel" style="margin-top:48px;text-align:center">
+        <h2 style="margin-top:0">Join the list</h2>
+        <Signup source="about" />
+      </div>
+    </div>
+  </article>
+</Base>

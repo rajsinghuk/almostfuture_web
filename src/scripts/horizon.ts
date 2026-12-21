@@ -1,0 +1,187 @@
+// The synthwave horizon behind the page: a striped sun, a perspective grid that rolls toward
+// the viewer as you scroll, and a few stars. Light by design: Canvas 2D, ~30fps on phones,
+// pauses when the tab is hidden, and draws a single still frame under reduced motion.
+
+type Scene = { sunX: number; sunY: number; sunR: number; horizon: number; grid: number; glow: number; stars: number; alpha: number };
+
+// sunY: 0 = sun sits fully above the horizon, 1 = fully set. horizon: fraction of the height.
+export const scenes: Record<string, Scene> = {
+  dawn: { sunX: 0.72, sunY: 0.12, sunR: 0.2, horizon: 0.7, grid: 0.42, glow: 0.9, stars: 0.5, alpha: 1 },
+  cruise: { sunX: 0.84, sunY: 0.68, sunR: 0.17, horizon: 0.74, grid: 0.26, glow: 0.55, stars: 0.6, alpha: 0.55 },
+  horizon: { sunX: 0.86, sunY: 0.42, sunR: 0.22, horizon: 0.72, grid: 0.34, glow: 0.8, stars: 0.5, alpha: 0.75 },
+  sunset: { sunX: 0.26, sunY: 0.74, sunR: 0.24, horizon: 0.76, grid: 0.3, glow: 0.7, stars: 0.7, alpha: 0.6 },
+  dusk: { sunX: 0.5, sunY: 0.8, sunR: 0.2, horizon: 0.8, grid: 0.24, glow: 0.45, stars: 0.85, alpha: 0.55 },
+  glow: { sunX: 0.5, sunY: 0.8, sunR: 0.26, horizon: 0.8, grid: 0.3, glow: 0.75, stars: 0.7, alpha: 0.7 },
+  night: { sunX: 0.5, sunY: 1.05, sunR: 0.18, horizon: 0.82, grid: 0.2, glow: 0.25, stars: 1, alpha: 0.6 },
+};
+
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+export class Horizon {
+  private ctx: CanvasRenderingContext2D;
+  private w = 0;
+  private h = 0;
+  private dpr = 1;
+  private cur: Scene = { ...scenes.dawn };
+  private target: Scene = scenes.dawn;
+  private travel = 0;
+  private lastScroll = scrollY;
+  private stars: { x: number; y: number; r: number; tw: number }[] = [];
+  private raf = 0;
+  private frame = 0;
+  private started = false;
+  private mobile = matchMedia('(max-width: 860px)').matches;
+
+  constructor(private canvas: HTMLCanvasElement, private reduced: boolean, initial = 'dawn') {
+    this.ctx = canvas.getContext('2d')!;
+    this.show(initial);
+    this.resize();
+    addEventListener('resize', () => { this.resize(); if (this.reduced) this.draw(0); });
+    for (let i = 0; i < (this.mobile ? 60 : 120); i++) {
+      this.stars.push({ x: Math.random(), y: Math.random() * 0.7, r: Math.random() * 1.2 + 0.3, tw: Math.random() * Math.PI * 2 });
+    }
+    document.addEventListener('visibilitychange', () => (document.hidden ? cancelAnimationFrame(this.raf) : this.loop()));
+    if (reduced) this.draw(0); else this.loop();
+  }
+
+  show(name: string) {
+    const sc = scenes[name] || scenes.cruise;
+    // Phones: keep the sun centred and lower, behind the grid, so it never sits under text.
+    const first = !this.started;
+    this.started = true;
+    this.target = this.mobile ? { ...sc, sunX: 0.5, sunY: Math.max(sc.sunY, 0.6), horizon: Math.max(sc.horizon, 0.84), alpha: sc.alpha * 0.75 } : sc;
+    if (this.reduced || first) this.cur = { ...this.target };
+    if (this.reduced) this.draw(0);
+  }
+
+  private resize() {
+    this.dpr = Math.min(devicePixelRatio || 1, this.mobile ? 1.5 : 2);
+    this.w = innerWidth;
+    this.h = innerHeight;
+    this.canvas.width = Math.round(this.w * this.dpr);
+    this.canvas.height = Math.round(this.h * this.dpr);
+    this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+  }
+
+  private loop = () => {
+    this.raf = requestAnimationFrame(this.loop);
+    if (this.mobile && this.frame++ % 2) return; // ~30fps on phones
+    const t = performance.now() / 1000;
+    const k = 0.04;
+    (Object.keys(this.cur) as (keyof Scene)[]).forEach((key) => (this.cur[key] = lerp(this.cur[key], this.target[key], k)));
+    // Scrolling moves you toward the horizon; idle drift keeps it alive.
+    const dy = scrollY - this.lastScroll;
+    this.lastScroll = scrollY;
+    this.travel += 0.0035 + Math.min(Math.abs(dy), 120) * 0.0009;
+    this.draw(t);
+  };
+
+  private draw(t: number) {
+    const { ctx, w, h } = this;
+    const s = this.cur;
+    const hy = h * s.horizon;
+    const cx = w / 2;
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalAlpha = s.alpha;
+
+    // stars
+    ctx.fillStyle = '#FFFFFF';
+    for (const st of this.stars) {
+      const a = s.stars * (0.35 + 0.35 * Math.sin(t * 1.3 + st.tw));
+      if (st.y * h > hy - 8) continue;
+      ctx.globalAlpha = s.alpha * a;
+      ctx.fillRect(st.x * w, st.y * h, st.r, st.r);
+    }
+    ctx.globalAlpha = s.alpha;
+
+    // horizon glow
+    const gx = lerp(cx, w * s.sunX, 0.7);
+    const glow = ctx.createRadialGradient(gx, hy, 0, gx, hy, Math.max(w, h) * 0.7);
+    glow.addColorStop(0, `rgba(255,117,16,${0.38 * s.glow})`);
+    glow.addColorStop(0.35, `rgba(58,18,48,${0.35 * s.glow})`);
+    glow.addColorStop(1, 'rgba(11,16,51,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, w, hy + 2);
+
+    // sun, with the classic stripes cut out of its lower half
+    const R = Math.min(w, h * 1.4) * s.sunR;
+    const sx = w * s.sunX;
+    const sy = hy - R + s.sunY * R * 2;
+    if (sy - R < hy) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, w, hy);
+      ctx.clip();
+      const sun = ctx.createLinearGradient(0, sy - R, 0, sy + R);
+      sun.addColorStop(0, '#FFB300');
+      sun.addColorStop(0.55, '#FF7510');
+      sun.addColorStop(1, '#FF4D00');
+      ctx.shadowColor = 'rgba(255,117,16,.55)';
+      ctx.shadowBlur = 50;
+      ctx.fillStyle = sun;
+      ctx.beginPath();
+      ctx.arc(sx, sy, R, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.beginPath();
+      ctx.arc(sx, sy, R + 1, 0, Math.PI * 2);
+      ctx.clip(); // cut the stripes from the disc only, not from its glow
+      ctx.globalCompositeOperation = 'destination-out';
+      for (let i = 0; i < 7; i++) {
+        const by = sy + R * (0.08 + i * 0.14);
+        const bh = R * (0.018 + i * 0.012);
+        ctx.fillRect(sx - R, by, R * 2, bh);
+      }
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.restore();
+    }
+
+    // floor
+    const floor = ctx.createLinearGradient(0, hy, 0, h);
+    floor.addColorStop(0, '#1F0C2E');
+    floor.addColorStop(1, '#070A24');
+    ctx.fillStyle = floor;
+    ctx.fillRect(0, hy, w, h - hy);
+
+    // perspective grid
+    const depth = h - hy;
+    ctx.lineWidth = 1;
+    // horizontal lines, receding
+    const rows = 16;
+    const off = this.travel % 1;
+    for (let i = 0; i < rows; i++) {
+      const z = (i + 1 - off) / rows; // 0..1, near horizon -> near viewer
+      const y = hy + depth * z * z;
+      const a = s.grid * Math.min(1, z * 2.2);
+      ctx.strokeStyle = `rgba(255,117,16,${a})`;
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(w, y);
+      ctx.stroke();
+    }
+    // vertical lines, converging on the vanishing point
+    const cols = this.mobile ? 14 : 22;
+    const spread = w * 2.4;
+    for (let i = 0; i <= cols; i++) {
+      const xb = cx - spread / 2 + (spread * i) / cols;
+      const g = ctx.createLinearGradient(0, hy, 0, h);
+      g.addColorStop(0, 'rgba(255,117,16,0)');
+      g.addColorStop(1, `rgba(255,117,16,${s.grid})`);
+      ctx.strokeStyle = g;
+      ctx.beginPath();
+      ctx.moveTo(cx + (xb - cx) * 0.02, hy);
+      ctx.lineTo(xb, h);
+      ctx.stroke();
+    }
+    // the horizon line itself
+    ctx.strokeStyle = `rgba(255,179,0,${0.55 * s.glow})`;
+    ctx.shadowColor = 'rgba(255,117,16,.8)';
+    ctx.shadowBlur = 12;
+    ctx.beginPath();
+    ctx.moveTo(0, hy);
+    ctx.lineTo(w, hy);
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.globalAlpha = 1;
+  }
+}

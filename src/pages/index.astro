@@ -1,0 +1,244 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Signup from '../components/Signup.astro';
+import { site, socials, hosts, faqs } from '../data/site';
+import { getEpisodes, episodePath, episodeLabel, formatDate } from '../data/episodes';
+
+const episodes = (await getEpisodes()).slice(0, 5);
+const launched = new Date() >= new Date(site.launch);
+
+// The format, as a conversation. Raj is the engineering voice, Tez the entrepreneurial one.
+const chat = [
+  { who: 'raj', name: 'Raj', text: 'Did you see that?' },
+  { who: 'tez', name: 'Tez', text: "Yeah, it's wild, right? Who's actually making money from it?" },
+  { who: 'raj', name: 'Raj', text: "Okay, but here's how it really works under the hood..." },
+  { who: 'tez', name: 'Tez', text: 'So what does a CEO do about it on Monday?' },
+  { who: 'you', name: 'You, listening in', text: '...and what does it mean for my kids? My mum?' },
+];
+
+const order = [
+  { t: '0:00', h: 'Cold open', p: 'One headline, one raw reaction. "Did you see that?"' },
+  { t: '0:30', h: 'Three or four stories', p: "Never seven. Fewer stories, deeper. The week's biggest moves in tech, AI and cyber." },
+  { t: '5:00', h: 'Two reads on each', p: 'Raj on how it works and what is hype. Tez on who wins, who loses and what to do.' },
+  { t: '42:00', h: 'Hype or Here', p: 'Sometimes, a one-word call each. Disagreeing is half the fun.', opt: true },
+];
+
+const rings = [
+  { r: 70, label: 'Your business' },
+  { r: 110, label: 'Your team' },
+  { r: 150, label: 'Your partner' },
+  { r: 188, label: 'Your parents' },
+  { r: 230, label: 'Your kids' },
+  { r: 272, label: 'Society' },
+];
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base schema={[faqSchema]}>
+  <!-- 1. Hero -->
+  <section class="hero" data-chapter data-scene="dawn" id="top">
+    <div class="hero__inner">
+      <img class="hero__mark" src="/heads-mic.svg" alt="Line drawing of two hosts facing a microphone" width="340" height="182" fetchpriority="high" />
+      <h1 class="hero__word" data-split-chars>Almost Future</h1>
+      <p class="hero__podcast" data-reveal>PODCAST</p>
+      <p class="hero__tag" data-reveal>{site.tagline}</p>
+      <p class="lead" data-reveal>
+        An engineer and an entrepreneur talk through the week in tech and AI, and what it means for your business and the people you love.
+      </p>
+      <div class="btns" data-reveal>
+        <a class="btn btn--hot" href="#newsletter"><Icon name="mail" size={18} /> Get episode one first</a>
+        <a class="btn btn--ghost" href="#idea">What's the show? <Icon name="arrow" size={18} /></a>
+      </div>
+      <p class="hero__meta" data-reveal>Weekly · About 45 minutes · {launched ? 'New episodes every week' : <>First episode <b>{site.launchLabel}</b></>}</p>
+    </div>
+    <span class="cue" aria-hidden="true">Scroll</span>
+  </section>
+
+  <!-- 2. The format, as a conversation -->
+  <section class="chapter" data-chapter data-scene="cruise" id="format">
+    <div class="inner chat">
+      <div>
+        <p class="kicker">A conversation, not a presentation</p>
+        <h2>Pull up a chair. <em>We're already talking.</em></h2>
+        <p class="lead">Two friends who build tech for a living, a newspaper open on the table, and the week's biggest stories in AI and tech.</p>
+        <p>Not a panel. Not a lecture. Raj and Tez talk to each other; you listen in. Jovial but informed, the odd curse when the moment calls for it, and you always walk away having learned something.</p>
+      </div>
+      <div class="chat__thread" data-chat aria-label="An example of how the hosts talk">
+        {chat.map((c) => (
+          <p class={`bubble bubble--${c.who}`}><small>{c.name}</small>{c.text}</p>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. The idea: 97% -->
+  <section class="chapter" data-chapter data-scene="horizon" id="idea">
+    <div class="inner">
+      <p class="kicker">Why "Almost Future"</p>
+      <p class="manifesto" data-scrub-words data-hot="future next almost">
+        Every year the future arrives, and every year we're already talking about the next one. Flying cars. Robot butlers. AGI by Tuesday. We are always almost there.
+      </p>
+      <div class="p97 p97--big" data-p97 role="img" aria-label="A progress bar filling to 97 percent and stopping">
+        <span class="track"><span class="fill"></span></span><b class="pct" data-p97-num>97%</b>
+      </div>
+      <p class="p97__note">This bar will never reach 100%. Neither will the future. That's the show.</p>
+    </div>
+  </section>
+
+  <!-- 4. How an episode works -->
+  <section class="chapter" data-chapter data-scene="cruise" id="episode-format">
+    <div class="inner">
+      <p class="kicker">Inside an episode</p>
+      <h2>An open newspaper, <em>45 minutes</em>, every week.</h2>
+      <p class="lead">Recorded at the end of the week, out within a day or two, so the news is still news.</p>
+      <ol class="order" data-order>
+        {order.map((o) => (
+          <li><span class="t">{o.t}</span><h3>{o.h}{o.opt && <span class="opt">sometimes</span>}</h3><p>{o.p}</p></li>
+        ))}
+      </ol>
+      <div class="timeline" aria-hidden="true"><i data-timeline></i></div>
+      <div class="timeline__labels" aria-hidden="true"><span>0:00</span><span>45:00</span></div>
+      <div class="reads">
+        <div class="read" data-reveal><span>Raj</span><b>The engineering read</b><p>How does this actually work? What is real, what is hype, and what would it take to build or break?</p></div>
+        <div class="read" data-reveal><span>Tez</span><b>The entrepreneurial read</b><p>Who wins, who loses, where is the opportunity, and what should a leader do about it?</p></div>
+        <div class="read" data-reveal><span>Both</span><b>The blast radius</b><p>What does it mean for the people around you? Every story comes back to that.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. The blast radius -->
+  <section class="chapter" data-chapter data-scene="sunset" id="blast-radius">
+    <div class="inner blast">
+      <svg class="rings" viewBox="-310 -310 620 620" data-rings role="img" aria-labelledby="rings-title">
+        <title id="rings-title">Concentric rings: a tech story at the centre, rippling out to your business, team, partner, parents, kids and society</title>
+        {rings.map((r, i) => (
+          <g class="ring" data-i={i}>
+            <circle r={r.r} />
+            <text x="0" y={-r.r + 26} text-anchor="middle">{r.label}</text>
+          </g>
+        ))}
+        <circle class="core" r="42" />
+        <text class="core-label" x="0" y="5" text-anchor="middle">THE STORY</text>
+      </svg>
+      <div>
+        <p class="kicker">The blast radius</p>
+        <h2>It's never just about <em>the business.</em></h2>
+        <p class="lead">You lead a company. You also have a partner, parents getting older and kids growing up in a world nobody has a manual for.</p>
+        <ul class="blast__list">
+          <li><b>Your business</b><span>What to adopt, what to defend against, what happens to your people.</span></li>
+          <li><b>Your partner</b><span>Careers changing under them, privacy, screens at home.</span></li>
+          <li><b>Your parents</b><span>Scams and deepfakes, AI in care and health, being left behind.</span></li>
+          <li><b>Your kids</b><span>School, careers that may not exist yet, growing up online.</span></li>
+          <li><b>Society</b><span>Work, trust, democracy, and the kind of world we are building.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Who we are -->
+  <section class="chapter" data-chapter data-scene="dusk" id="hosts">
+    <div class="inner">
+      <p class="kicker">Who we are</p>
+      <h2>One engineer. One entrepreneur. <em>One ocean apart.</em></h2>
+      <p class="lead">Practitioners, not commentators. We build and deploy this stuff for a living, and we argue about it for fun.</p>
+      <div class="hosts">
+        {hosts.map((h, i) => (
+          <article class={`host panel host--${h.id}`} id={h.id} data-reveal>
+            <svg class="host__head" viewBox={i === 0 ? '160 20 116 140' : '4 20 118 140'} aria-hidden="true"><use href="/heads-mic.svg#head-outlines-and-microphone" fill="currentColor" /></svg>
+            <span class="host__city">{h.city}</span>
+            <h3>{h.name}</h3>
+            <p class="host__role">{h.role}</p>
+            <p>{h.bio}</p>
+            <p class="host__brings">{h.brings}</p>
+            <div class="host__links">{h.links.map((l) => <a href={l.href} rel="noopener" target="_blank">{l.label} ↗</a>)}</div>
+          </article>
+        ))}
+      </div>
+      <div class="bridge" aria-hidden="true">
+        <span>Toronto</span>
+        <svg viewBox="0 0 400 60" preserveAspectRatio="none">
+          <defs><linearGradient id="arcgrad" x1="0" x2="1"><stop offset="0" stop-color="#FFB300" /><stop offset="1" stop-color="#FF4D00" /></linearGradient></defs>
+          <path d="M4 56 Q200 -30 396 56" data-arc />
+          <circle cx="4" cy="56" r="4" /><circle cx="396" cy="56" r="4" />
+        </svg>
+        <span>Manchester</span>
+      </div>
+      <div class="traits">
+        <div data-reveal><b>Transatlantic</b><p>North American and British reads on the same story, five hours apart.</p></div>
+        <div data-reveal><b>Western-raised, Asian roots</b><p>Family, duty to our elders and our kids' futures are part of the lens, not an afterthought.</p></div>
+        <div data-reveal><b>Builders</b><p>We ship software, run companies and use AI daily. If it's hype, we'll say so.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Episodes -->
+  <section class="chapter" data-chapter data-scene="night" id="episodes">
+    <div class="inner">
+      <p class="kicker">Episodes</p>
+      {episodes.filter((e) => !e.data.draft).length === 0 ? (
+        <div class="countdown">
+          <div>
+            <h2>Episode one is <em>97% ready.</em></h2>
+            <p class="lead">The first episode lands on {site.launchLabel}. Every episode gets its own page with the full transcript, the sources and the hosts' takes.</p>
+          </div>
+          <div>
+            <div class="countdown__n" data-countdown={site.launch}>&nbsp;</div>
+            <div class="countdown__l">days to go</div>
+          </div>
+        </div>
+      ) : (
+        <h2>The latest <em>episodes</em></h2>
+      )}
+      {episodes.length > 0 && (
+        <div class="eps">
+          {episodes.map((e) => (
+            <a class="ep" href={episodePath(e)}>
+              <span class="ep__no">{episodeLabel(e)}</span>
+              <span><span class="ep__title">{e.data.title}{e.data.draft && <span class="draft">Draft</span>}</span><p class="ep__q">{e.data.question}</p></span>
+              <span class="ep__date">{formatDate(e.data.date)}</span>
+            </a>
+          ))}
+        </div>
+      )}
+      <p style="margin-top:22px"><a href="/episodes/">All episodes →</a></p>
+    </div>
+  </section>
+
+  <!-- 8. Newsletter -->
+  <section class="chapter" data-chapter data-scene="glow" id="newsletter">
+    <div class="inner signup panel">
+      <p class="kicker" style="justify-content:center">The list</p>
+      <h2>Be there <em>before the future is.</em></h2>
+      <p class="lead">Each new episode, the transcript and the one thing worth doing on Monday. One email a week. No spam, unsubscribe any time.</p>
+      <Signup />
+    </div>
+  </section>
+
+  <!-- 9. FAQ -->
+  <section class="chapter" data-chapter data-scene="cruise" id="faq">
+    <div class="inner faq">
+      <p class="kicker">Questions</p>
+      <h2>The <em>short</em> answers.</h2>
+      {faqs.map((f) => (
+        <details><summary>{f.q}</summary><p>{f.a}</p></details>
+      ))}
+    </div>
+  </section>
+
+  <!-- 10. Follow -->
+  <section class="chapter" data-chapter data-scene="horizon" id="follow">
+    <div class="inner">
+      <p class="kicker">Follow the show</p>
+      <h2>Clips all week. <em>The full thing every week.</em></h2>
+      <div class="follow">
+        {socials.map((s) => (
+          <a href={s.href} rel="me noopener" target="_blank"><Icon name={s.icon} size={30} /><b>{s.name}</b><span>{s.handle}</span></a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

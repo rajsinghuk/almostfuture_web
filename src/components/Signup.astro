@@ -1,0 +1,15 @@
+---
+// Newsletter / waiting-list sign-up. Posts to /api/subscribe (worker/index.ts).
+// Works without JavaScript too: the Worker redirects back to /thanks/ or /#newsletter.
+interface Props { source?: string }
+const { source = 'home' } = Astro.props;
+---
+<form class="form" action="/api/subscribe" method="post" data-signup>
+  <label class="sr" for={`email-${source}`}>Email address</label>
+  <input id={`email-${source}`} type="email" name="email" required autocomplete="email" placeholder="you@company.com" inputmode="email" />
+  <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <input type="hidden" name="source" value={source} />
+  <button class="btn btn--hot" type="submit">Join the list</button>
+</form>
+<p class="form__msg" role="status" aria-live="polite" data-signup-msg></p>
+<p class="form__fine">We only use your email to send the show. See our <a href="/privacy/">privacy note</a>.</p>

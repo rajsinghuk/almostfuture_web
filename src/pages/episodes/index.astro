@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import Signup from '../../components/Signup.astro';
+import { site } from '../../data/site';
+import { getEpisodes, episodePath, episodeLabel, formatDate } from '../../data/episodes';
+
+const episodes = await getEpisodes();
+const published = episodes.filter((e) => !e.data.draft);
+const schema = {
+  '@type': 'ItemList',
+  name: 'Almost Future episodes',
+  itemListElement: published.map((e, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(episodePath(e), site.url).href, name: e.data.title })),
+};
+---
+<Base title="Episodes | Almost Future podcast" description="Every Almost Future episode, with the full transcript, sources and both hosts' takes on the week in tech and AI." schema={[schema]} calm>
+  <section class="page">
+    <div class="page__inner page__inner--wide">
+      <p class="kicker">Episodes</p>
+      <h1>Every episode, <em>every word.</em></h1>
+      <p class="lead">Each episode answers one question a business leader is asking this week, with the full transcript and every source linked.</p>
+      {published.length === 0 && (
+        <div class="panel" style="margin:30px 0">
+          <h2 style="margin-top:0">Episode one lands {site.launchLabel}.</h2>
+          <p>Join the list and it will be in your inbox the day it's out.</p>
+          <Signup source="episodes" />
+        </div>
+      )}
+      <div class="eps">
+        {episodes.map((e) => (
+          <a class="ep" href={episodePath(e)}>
+            <span class="ep__no">{episodeLabel(e)}</span>
+            <span><span class="ep__title">{e.data.title}{e.data.draft && <span class="draft">Draft</span>}</span><p class="ep__q">{e.data.question}</p></span>
+            <span class="ep__date">{formatDate(e.data.date)}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

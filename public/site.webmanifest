@@ -1,0 +1,13 @@
+{
+  "name": "Almost Future",
+  "short_name": "Almost Future",
+  "description": "The weekly podcast on tech, AI and the future. Always almost there.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B1033",
+  "theme_color": "#0B1033",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

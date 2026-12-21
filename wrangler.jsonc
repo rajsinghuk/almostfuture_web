@@ -1,0 +1,32 @@
+{
+  // Cloudflare Workers with static assets, on the Almost Future Cloudflare account (not rajsingh.co.uk's).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "almostfuture-web",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // The Worker runs on every request so the private-preview password gate covers every file.
+    // After launch this could go back to ["/mcp", "/mcp/*", "/api/subscribe"].
+    "run_worker_first": true
+  },
+  "routes": [
+    { "pattern": "almostfuturepodcast.com", "custom_domain": true },
+    { "pattern": "www.almostfuturepodcast.com", "custom_domain": true }
+  ],
+  // No public *.workers.dev or preview URLs: the site is only reachable on its own domain.
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  // Private preview until launch: password page, robots.txt disallows all, noindex everywhere.
+  // Set to "off" on launch day. The password itself is a secret: `npx wrangler secret put PREVIEW_PASSWORD`.
+  "vars": { "PREVIEW": "on" }
+
+  // Newsletter storage. Create the namespace first (`npx wrangler kv namespace create SUBSCRIBERS`),
+  // then uncomment and paste its id. Until then /api/subscribe answers 503 "not open yet".
+  // ,"kv_namespaces": [{ "binding": "SUBSCRIBERS", "id": "<paste id>" }]
+
+  // Optional: forward sign-ups to Buttondown as well. `npx wrangler secret put BUTTONDOWN_API_KEY`.
+}

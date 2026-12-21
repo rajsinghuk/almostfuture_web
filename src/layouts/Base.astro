@@ -1,0 +1,156 @@
+---
+import '../styles/global.css';
+import { site, socials } from '../data/site';
+import Icon from '../components/Icon.astro';
+import montserratUrl from '@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url';
+import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Extra JSON-LD objects for this page. */
+  schema?: Record<string, unknown>[];
+  ogType?: 'website' | 'article' | 'video.episode';
+  /** Skip the scroll-driven horizon canvas (plain reading pages keep it static). */
+  calm?: boolean;
+}
+const { title = site.title, description = site.description, schema = [], ogType = 'website', calm = false } = Astro.props;
+const pageUrl = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og.jpg', Astro.site);
+
+const seriesSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'PodcastSeries',
+      '@id': `${site.url}/#podcast`,
+      name: site.name,
+      alternateName: 'Almost Future Podcast',
+      slogan: site.tagline,
+      description: site.description,
+      url: site.url,
+      image: `${site.url}/logo.png`,
+      inLanguage: site.language,
+      genre: ['Technology', 'Business', 'News'],
+      keywords: site.keywords.join(', '),
+      startDate: site.launch,
+      webFeed: `${site.url}/rss.xml`,
+      author: [
+        { '@type': 'Person', '@id': `${site.url}/about/#raj`, name: 'Raj Singh' },
+        { '@type': 'Person', '@id': `${site.url}/about/#tez`, name: 'Tez Chiu' },
+      ],
+      sameAs: socials.map((s) => s.href),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#website`,
+      name: site.name,
+      url: site.url,
+      inLanguage: site.language,
+      publisher: { '@id': `${site.url}/#podcast` },
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang="en-GB" class="no-js" data-calm={calm ? '' : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!site.indexable && <meta name="robots" content="noindex, nofollow, noarchive" />}
+    <link rel="canonical" href={pageUrl} />
+    <link rel="preload" href={montserratUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title="Almost Future episodes" href="/rss.xml" />
+    <link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#0B1033" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Almost Future podcast. Always almost there." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@almostfuturepod" />
+    <meta name="twitter:image" content={ogImage} />
+    <script is:inline>
+      document.documentElement.classList.remove('no-js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reduced');
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(seriesSchema)} />
+    {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...s })} />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <canvas id="horizon" aria-hidden="true"></canvas>
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <div class="bar97" aria-hidden="true"><i></i></div>
+
+    <header class="nav">
+      <a class="nav__mark" href="/" aria-label="Almost Future home">
+        <img src="/heads-mic.svg" alt="" width="56" height="30" />
+        <span>Almost Future</span>
+      </a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="/#idea">The idea</a>
+        <a href="/#hosts">Hosts</a>
+        <a href="/episodes/">Episodes</a>
+        <a href="/#newsletter" class="nav__cta">Join the list</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <div class="footer__bar" role="img" aria-label="Progress bar stuck at 97 percent">
+        <span class="track"><span class="fill"></span></span><b>97%</b>
+      </div>
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <img src="/heads-mic.svg" alt="" width="112" height="60" loading="lazy" />
+          <p class="footer__word">Almost Future</p>
+          <p class="footer__tag">{site.tagline}</p>
+        </div>
+        <nav aria-label="Site">
+          <h2>Show</h2>
+          <a href="/episodes/">Episodes</a>
+          <a href="/about/">About the show</a>
+          <a href="/#newsletter">Newsletter</a>
+          <a href="/rss.xml">RSS</a>
+        </nav>
+        <nav aria-label="Follow">
+          <h2>Follow</h2>
+          {socials.map((s) => <a href={s.href} rel="me noopener" target="_blank"><Icon name={s.icon} size={16} /> {s.name}</a>)}
+        </nav>
+        <nav aria-label="For machines">
+          <h2>For AI</h2>
+          <a href="/ai/">MCP server</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="/llms-full.txt">llms-full.txt</a>
+          <a href="/sitemap-index.xml">Sitemap</a>
+        </nav>
+      </div>
+      <p class="footer__small">
+        © {new Date().getFullYear()} Almost Future · Raj Singh and Tez Chiu · <a href="/privacy/">Privacy</a> · almostfuturepodcast.com
+      </p>
+    </footer>
+
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>

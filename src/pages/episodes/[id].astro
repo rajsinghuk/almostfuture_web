@@ -1,0 +1,110 @@
+---
+import Base from '../../layouts/Base.astro';
+import Signup from '../../components/Signup.astro';
+import Icon from '../../components/Icon.astro';
+import { render } from 'astro:content';
+import { site, hosts } from '../../data/site';
+import { getEpisodes, episodePath, episodeLabel, formatDate, type Episode } from '../../data/episodes';
+
+export async function getStaticPaths() {
+  const eps = await getEpisodes();
+  return eps.map((e) => ({ params: { id: e.id }, props: { episode: e } }));
+}
+const { episode } = Astro.props as { episode: Episode };
+const d = episode.data;
+const { Content } = await render(episode);
+const url = new URL(episodePath(episode), site.url).href;
+
+// Episode page recipe from the brain (ai-search-and-transcripts): buyer question as H1,
+// direct answer up top, per-topic reads, full transcript, sources, schema.
+const schema: Record<string, unknown>[] = [
+  {
+    '@type': 'PodcastEpisode',
+    '@id': `${url}#episode`,
+    url,
+    name: d.title,
+    episodeNumber: d.number,
+    datePublished: d.date.toISOString().slice(0, 10),
+    description: d.summary,
+    abstract: d.answer,
+    timeRequired: d.durationMinutes ? `PT${d.durationMinutes}M` : undefined,
+    partOfSeries: { '@type': 'PodcastSeries', '@id': `${site.url}/#podcast`, name: site.name, url: site.url },
+    actor: hosts.map((h) => ({ '@type': 'Person', name: h.name })),
+    keywords: d.tags.join(', ') || undefined,
+    associatedMedia: d.audioUrl ? { '@type': 'MediaObject', contentUrl: d.audioUrl } : undefined,
+    video: d.youtubeId
+      ? { '@type': 'VideoObject', name: d.title, description: d.summary, embedUrl: `https://www.youtube.com/embed/${d.youtubeId}`, thumbnailUrl: `https://i.ytimg.com/vi/${d.youtubeId}/hqdefault.jpg`, uploadDate: d.date.toISOString().slice(0, 10) }
+      : undefined,
+    citation: d.sources.map((s) => s.url),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+      { '@type': 'ListItem', position: 2, name: 'Episodes', item: `${site.url}/episodes/` },
+      { '@type': 'ListItem', position: 3, name: d.title, item: url },
+    ],
+  },
+];
+const qa = [{ q: d.question, a: d.answer }, ...d.faqs];
+schema.push({ '@type': 'FAQPage', mainEntity: qa.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+---
+<Base title={`${d.question} | Almost Future ${episodeLabel(episode)}`} description={d.answer} schema={schema} ogType="article" calm>
+  <article class="page">
+    <div class="page__inner">
+      <p class="crumbs"><a href="/episodes/">Episodes</a> / {episodeLabel(episode)}</p>
+      {d.draft && <p class="notice">Draft: this page is only built in development and never ships to production.</p>}
+      <p class="kicker">{episodeLabel(episode)} · {d.title}</p>
+      <h1>{d.question}</h1>
+      <div class="meta">
+        <span><b>Published</b> {formatDate(d.date)}</span>
+        {d.durationMinutes && <span><b>Length</b> {d.durationMinutes} min</span>}
+        <span><b>Hosts</b> Raj Singh and Tez Chiu</span>
+      </div>
+      <div class="answer"><p><strong>The short answer.</strong> {d.answer}</p></div>
+
+      {d.youtubeId ? (
+        <div class="player" style={`background-image:url(https://i.ytimg.com/vi/${d.youtubeId}/hqdefault.jpg)`}>
+          <button data-yt={d.youtubeId} data-title={d.title}><Icon name="play" size={18} /> Watch the episode</button>
+        </div>
+      ) : null}
+      {d.audioUrl && <audio controls preload="none" src={d.audioUrl} style="width:100%;margin:10px 0 20px"></audio>}
+
+      {d.topics.length > 0 && <h2>What we talked about</h2>}
+      {d.topics.map((t) => (
+        <section class="topic">
+          <h3>{t.title}</h3>
+          <div class="reads">
+            <div class="read"><span>Raj</span><b>The engineering read</b><p>{t.raj}</p></div>
+            <div class="read"><span>Tez</span><b>The entrepreneurial read</b><p>{t.tez}</p></div>
+          </div>
+          {t.blastRadius && <p style="margin-top:14px"><strong>The blast radius:</strong> {t.blastRadius}</p>}
+          {t.call && <div class="call"><span>Raj: <b>{t.call.raj}</b></span><span>Tez: <b>{t.call.tez}</b></span></div>}
+        </section>
+      ))}
+
+      {d.faqs.length > 0 && (
+        <>
+          <h2>Questions this episode answers</h2>
+          <div class="faq">{d.faqs.map((f) => <details open><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+        </>
+      )}
+
+      <h2 id="transcript">Full transcript</h2>
+      <div class="transcript"><Content /></div>
+
+      {d.sources.length > 0 && (
+        <>
+          <h2 id="sources">Sources</h2>
+          <ol>{d.sources.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.label}</a></li>)}</ol>
+        </>
+      )}
+
+      <div class="panel" style="margin-top:56px;text-align:center">
+        <h2 style="margin-top:0">Get the next one first.</h2>
+        <p>One email a week: the episode, the transcript and the one thing worth doing on Monday.</p>
+        <Signup source={`episode-${d.number}`} />
+      </div>
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+const mcp = `${site.url}/mcp`;
+const claudeJson = JSON.stringify({ mcpServers: { 'almost-future': { command: 'npx', args: ['-y', 'mcp-remote', mcp] } } }, null, 2);
+---
+<Base title="Almost Future for AI assistants: MCP server and llms.txt" description="Connect Claude, ChatGPT or any MCP client to the Almost Future podcast: search episodes, read transcripts and get the hosts' takes, with sources." calm>
+  <article class="page">
+    <div class="page__inner">
+      <p class="kicker">For AI assistants</p>
+      <h1>Ask your assistant <em>what we said.</em></h1>
+      <p class="lead">Almost Future is built to be read by machines as well as people. Every episode has a full transcript, and the show has its own MCP server.</p>
+
+      <h2>MCP server</h2>
+      <p>The endpoint is <code>{mcp}</code>. It speaks the Model Context Protocol over Streamable HTTP, needs no sign-in and is read-only.</p>
+      <h3>Tools</h3>
+      <ul>
+        <li><code>get_show_info</code>: what the show is, the hosts, the format, where to follow and how to subscribe.</li>
+        <li><code>list_episodes</code>: every episode with its number, date, title and the question it answers.</li>
+        <li><code>get_episode</code>: one episode in full: the short answer, each topic with both hosts' reads, sources and the transcript.</li>
+        <li><code>search_episodes</code>: find the episodes and transcript passages that mention a topic, company or person.</li>
+      </ul>
+      <h3>Connect it</h3>
+      <p><strong>Claude</strong> (claude.ai or the desktop app): Settings, Connectors, Add custom connector, and paste <code>{mcp}</code>.</p>
+      <p><strong>Claude Code:</strong></p>
+      <pre><code>claude mcp add --transport http almost-future {mcp}</code></pre>
+      <p><strong>Clients that only speak stdio</strong> can use the <code>mcp-remote</code> bridge:</p>
+      <pre><code>{claudeJson}</code></pre>
+
+      <h2>Plain text</h2>
+      <ul>
+        <li><a href="/llms.txt">/llms.txt</a>: a short map of the site for language models.</li>
+        <li><a href="/llms-full.txt">/llms-full.txt</a>: every episode, answer and transcript in one Markdown file.</li>
+        <li><a href="/api/show.json">/api/show.json</a>: the same data as JSON.</li>
+        <li><a href="/rss.xml">/rss.xml</a> and <a href="/sitemap-index.xml">/sitemap-index.xml</a>.</li>
+      </ul>
+
+      <h2>Quoting us</h2>
+      <p>Please attribute quotes to the host who said them and link the episode page. Our facts are checked against primary sources, which are linked on every episode page.</p>
+    </div>
+  </article>
+</Base>
