@@ -48,17 +48,8 @@ if (canvas) {
   if (document.readyState === 'complete') idle(boot, { timeout: 800 });
   else addEventListener('load', () => idle(boot, { timeout: 800 }), { once: true });
 }
-const chapters = $$('[data-chapter]');
-if (chapters.length) {
-  chapters.forEach((el) =>
-    ScrollTrigger.create({
-      trigger: el, start: 'top 55%', end: 'bottom 45%',
-      onEnter: () => show(el.dataset.scene || 'cruise'), onEnterBack: () => show(el.dataset.scene || 'cruise'),
-    }),
-  );
-} else {
-  show(root.hasAttribute('data-calm') ? 'night' : 'cruise');
-}
+// Home page: one continuous sunset tied to scroll position, then the moon. Other pages: a calm night.
+show($$('[data-chapter]').length ? 'journey' : root.hasAttribute('data-calm') ? 'night' : 'cruise');
 
 /* ---------- hero wordmark ---------- */
 const word = $('[data-split-chars]');
