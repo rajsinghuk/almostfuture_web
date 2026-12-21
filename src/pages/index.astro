@@ -146,9 +146,10 @@ const faqSchema = {
       <h2>One engineer. One entrepreneur. <em>One ocean apart.</em></h2>
       <p class="lead">Practitioners, not commentators. We build and deploy this stuff for a living, and we argue about it for fun.</p>
       <div class="hosts">
-        {hosts.map((h, i) => (
+        {/* Tez on the left, Raj on the right, matching the logo mark (left head Tez, right head Raj). */}
+        {['tez', 'raj'].map((id) => hosts.find((x) => x.id === id)!).map((h) => (
           <article class={`host panel host--${h.id}`} id={h.id} data-reveal>
-            <svg class="host__head" viewBox={i === 0 ? '160 20 116 140' : '4 20 118 140'} aria-hidden="true"><use href="/heads-mic.svg#head-outlines-and-microphone" fill="currentColor" /></svg>
+            <svg class="host__head" viewBox={h.id === 'raj' ? '160 20 116 140' : '4 20 118 140'} aria-hidden="true"><use href="/heads-mic.svg#head-outlines-and-microphone" fill="currentColor" /></svg>
             <span class="host__city">{h.city}</span>
             <h3>{h.name}</h3>
             <p class="host__role">{h.role}</p>
@@ -159,13 +160,13 @@ const faqSchema = {
         ))}
       </div>
       <div class="bridge" aria-hidden="true">
-        <span>Toronto</span>
+        <span>Manchester</span>
         <svg viewBox="0 0 400 60" preserveAspectRatio="none">
           <defs><linearGradient id="arcgrad" x1="0" x2="1"><stop offset="0" stop-color="#FFB300" /><stop offset="1" stop-color="#FF4D00" /></linearGradient></defs>
           <path d="M4 56 Q200 -30 396 56" data-arc />
           <circle cx="4" cy="56" r="4" /><circle cx="396" cy="56" r="4" />
         </svg>
-        <span>Manchester</span>
+        <span>Toronto</span>
       </div>
       <div class="traits">
         <div data-reveal><b>Transatlantic</b><p>North American and British reads on the same story, five hours apart.</p></div>
