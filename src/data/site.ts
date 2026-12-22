@@ -41,10 +41,10 @@ export const hosts = [
     id: 'raj',
     name: 'Raj Singh',
     short: 'Raj',
-    role: 'The engineering voice',
+    role: 'The one who wants to know how it actually works',
     city: 'Toronto',
-    bio: 'Engineer turned CEO who has run businesses in the UK, Ireland and Canada. Writing code since sixteen and still hands-on with data, product and AI agents.',
-    brings: 'How it actually works, what is real and what is hype, and what it takes to build or break.',
+    bio: "Raj has been writing code since he was sixteen and somehow ended up running businesses in the UK, Ireland and Canada. He's still hands-on with data, product and AI agents, mostly because he can't help himself. When someone says a new product will change everything, he wants to know what's actually been built, how it works and whether the claims stand up.",
+    brings: 'He\'s also the one most likely to say "hang on, that can\'t be right", and then go and check.',
     links: [
       { label: 'rajsingh.co.uk', href: 'https://www.rajsingh.co.uk' },
       { label: 'LinkedIn', href: 'https://www.linkedin.com/in/rajsinghuk' },
