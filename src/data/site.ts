@@ -12,9 +12,9 @@ export const site = {
   launchLabel: '1 May 2027',
   title: 'Almost Future: the weekly podcast on tech, AI and the future',
   description:
-    "Almost Future is a weekly podcast where two mates who work in tech, Raj Singh and Tez Chiu, talk about what's happening in technology, AI and cybersecurity, and whether the headlines are getting a bit carried away. Always almost there.",
+    "Almost Future is a weekly podcast where two old friends who work in tech, Raj Singh and Tez Chiu, talk AI, cybersecurity and the tech that's supposed to change everything, and whether the headlines have got carried away. Always almost there.",
   oneLiner:
-    "Two mates who work in tech talk about what's happening in technology, AI and cybersecurity: what's exciting, what's slightly terrifying and who's actually thought it through.",
+    "Two old friends who work in tech talk AI, cybersecurity and the tech that's supposed to change everything. Some of it's brilliant. Some of it's worrying. Some of it needs a second look.",
   language: 'en-GB',
   cadence: 'Weekly',
   lengthMinutes: 45,
@@ -43,8 +43,8 @@ export const hosts = [
     short: 'Raj',
     role: 'The one who wants to know how it actually works',
     city: 'Toronto',
-    bio: "Raj has been writing code since he was sixteen and somehow ended up running businesses in the UK, Ireland and Canada. He's still hands-on with data, product and AI agents, mostly because he can't help himself. When someone says a new product will change everything, he wants to know how it works and whether the claims stand up.",
-    brings: 'He\'s also the one most likely to say "hang on, that can\'t be right", and then go and check.',
+    bio: 'Raj has been writing code since he was sixteen and has built and run businesses across the UK, Ireland and Canada. He still works hands-on with data, products and AI. When someone says a product will change everything, he wants to know if the claims stand up.',
+    brings: "He'll usually go and check.",
     links: [
       { label: 'rajsingh.co.uk', href: 'https://www.rajsingh.co.uk' },
       { label: 'LinkedIn', href: 'https://www.linkedin.com/in/rajsinghuk' },
@@ -56,8 +56,8 @@ export const hosts = [
     short: 'Tez',
     role: 'The one asking whether anyone actually needs it',
     city: 'Manchester',
-    bio: "Tez runs Venture Motion, building software, automation and decision-making systems for businesses. He's spent more than two decades solving problems with technology, and occasionally discovering that technology creates entirely new problems of its own. He's interested in what new developments mean for business, everyday life and the world his kids are growing up in.",
-    brings: 'He also has a habit of coming up with more ideas than there are hours in the day.',
+    bio: "Tez runs Venture Motion, building software, automation and decision systems for businesses. After more than 20 years in tech, he's as interested in what new ideas mean for people as in what the technology can do.",
+    brings: 'He has more ideas than hours in the day.',
     links: [{ label: 'Venture Motion', href: 'https://www.venturemotion.co.uk' }],
   },
 ] as const;

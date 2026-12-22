@@ -22,11 +22,11 @@ const page = { '@type': 'AboutPage', name: 'About Almost Future', url: `${site.u
       <p class="lead">{site.oneLiner}</p>
 
       <h2>What it is</h2>
-      <p>We're two mates who've spent years building technology, running businesses and trying to keep up with an industry that doesn't know when to stop. We've always had these conversations anyway. Someone sends a link, the other has an opinion, and before you know it we've lost an hour discussing whether it's brilliant, ridiculous or both. So we thought we'd record them.</p>
-      <p>No lectures. No pretending we know exactly what's going to happen next. Just two people who work in tech talking about why a story matters and whether the headlines are getting a bit carried away.</p>
+      <p>We've spent years building technology, running businesses and sending each other stories we can't resist discussing. One link turns into an hour of "brilliant, ridiculous or both?" So we thought we'd record it.</p>
+      <p>No lectures, no crystal ball: just two friends working through what's happening and whether the headlines have got carried away.</p>
 
       <h2>Why it's called Almost Future</h2>
-      <p>We were promised flying cars, robot butlers and a four-day working week. Instead we've got AI writing our emails, cars that need software updates and fridges that apparently want to connect to Wi-Fi. Not that we're complaining. But every time we think we've caught up with the future, someone announces another one. The progress bar in our logo is stuck at 97% for the same reason: the last 3% is proving surprisingly difficult. <em>Always almost there.</em></p>
+      <p>We were promised flying cars, robot butlers and a four-day week. Instead, AI writes our emails and the fridge wants Wi-Fi. Some of it really is incredible. But every time we catch up with the future, someone announces another one. The progress bar in our logo is stuck at 97%: the last 3% is proving surprisingly difficult. <em>Always almost there.</em></p>
 
       <h2>The hosts</h2>
       {hosts.map((h) => (
@@ -41,8 +41,8 @@ const page = { '@type': 'AboutPage', name: 'About Almost Future', url: `${site.u
       <p>Anyone curious about where technology is heading. You don't need to know technology: curiosity is enough. We'll explain the technical bits without turning it into a university lecture.</p>
 
       <h2>How an episode works</h2>
-      <p>Each week, we pick a handful of stories from technology, AI and cybersecurity. Raj asks how it actually works: the engineering, the technical claims and whether it stands up. Tez asks what the point is: the opportunities, the commercial reality and what it means for the people using it. Then we get into everything else.</p>
-      <p>Episodes run about {site.lengthMinutes} minutes, usually on topic. Our first episode is planned for {site.launchLabel}, with new episodes weekly.</p>
+      <p>Each week we pick a handful of stories from AI, cybersecurity and the wider world of tech: the ones worth exploring or arguing about. Two takes on each (how it works, and why it matters), then tangents and predictions that may age badly.</p>
+      <p>Episodes run about {site.lengthMinutes} minutes, with the occasional rabbit hole. Our first episode is planned for {site.launchLabel}, with new episodes weekly.</p>
 
       <h2>Follow</h2>
       <ul>{socials.map((s) => <li><a href={s.href} rel="me noopener" target="_blank">{s.name}: {s.handle}</a></li>)}</ul>
