@@ -75,8 +75,8 @@ schema.push({ '@type': 'FAQPage', mainEntity: qa.map((f) => ({ '@type': 'Questio
         <section class="topic">
           <h3>{t.title}</h3>
           <div class="reads">
-            <div class="read"><span>Raj</span><b>The engineering read</b><p>{t.raj}</p></div>
-            <div class="read"><span>Tez</span><b>The entrepreneurial read</b><p>{t.tez}</p></div>
+            <div class="read"><span>Raj asks</span><b>How does it actually work?</b><p>{t.raj}</p></div>
+            <div class="read"><span>Tez asks</span><b>But what's the point?</b><p>{t.tez}</p></div>
           </div>
           {t.blastRadius && <p style="margin-top:14px"><strong>The blast radius:</strong> {t.blastRadius}</p>}
           {t.call && <div class="call"><span>Raj: <b>{t.call.raj}</b></span><span>Tez: <b>{t.call.tez}</b></span></div>}
@@ -102,7 +102,7 @@ schema.push({ '@type': 'FAQPage', mainEntity: qa.map((f) => ({ '@type': 'Questio
 
       <div class="panel" style="margin-top:56px;text-align:center">
         <h2 style="margin-top:0">Get the next one first.</h2>
-        <p>One email a week: the episode, the transcript and the one thing worth doing on Monday.</p>
+        <p>One email a week when a new episode drops, with links to the stories we covered. Unsubscribe whenever you like.</p>
         <Signup source={`episode-${d.number}`} />
       </div>
     </div>

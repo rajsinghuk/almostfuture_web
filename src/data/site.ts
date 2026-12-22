@@ -12,9 +12,9 @@ export const site = {
   launchLabel: '1 May 2027',
   title: 'Almost Future: the weekly podcast on tech, AI and the future',
   description:
-    'Almost Future is a weekly podcast where an engineer and an entrepreneur talk through the week in tech and AI, and what it means for your business and the people you care about. Always almost there.',
+    "Almost Future is a weekly podcast where two mates who work in tech, Raj Singh and Tez Chiu, talk about what's happening in technology, AI and cybersecurity, and whether the headlines are getting a bit carried away. Always almost there.",
   oneLiner:
-    'Two friends who build tech for a living talk through the week in AI and tech, and always come back to what it means for your business and your family.',
+    "Two mates who work in tech talk about what's happening in technology, AI and cybersecurity: what's exciting, what's slightly terrifying and who's actually thought it through.",
   language: 'en-GB',
   cadence: 'Weekly',
   lengthMinutes: 45,
@@ -54,10 +54,10 @@ export const hosts = [
     id: 'tez',
     name: 'Tez Chiu',
     short: 'Tez',
-    role: 'The entrepreneurial voice',
+    role: 'The one asking whether anyone actually needs it',
     city: 'Manchester',
-    bio: 'Manchester technology entrepreneur with twenty years of building, and founder of Venture Motion, which builds AI automation and decision engines. Brings the dry British humour.',
-    brings: 'Who wins, who loses, where the opportunity is and what a leader should do on Monday.',
+    bio: "Tez runs Venture Motion, building software, automation and decision-making systems for businesses. He's spent more than two decades solving problems with technology, and occasionally discovering that technology creates entirely new problems of its own. He's interested in what new developments mean for business, everyday life and the world his kids are growing up in.",
+    brings: 'He also has a habit of coming up with more ideas than there are hours in the day.',
     links: [{ label: 'Venture Motion', href: 'https://www.venturemotion.co.uk' }],
   },
 ] as const;
@@ -66,26 +66,26 @@ export const hosts = [
 export const faqs = [
   {
     q: 'What is Almost Future?',
-    a: 'Almost Future is a weekly podcast on tech, AI and the future. Raj Singh, an engineer, and Tez Chiu, an entrepreneur, talk through the week\'s biggest stories and what they mean for business and for the people listeners care about.',
+    a: 'A weekly conversation about technology, AI, cybersecurity and whatever might change the way we live or work, with Raj Singh and Tez Chiu.',
   },
   {
-    q: 'Who is the podcast for?',
-    a: 'Senior business leaders with influence, not only the C-suite: people who want to grow, who worry about the future of their business, and who worry about what technology is doing to their partners, parents, kids and society.',
+    q: 'Do I need to know technology?',
+    a: "Not at all. Curiosity is enough. We'll explain the technical bits without turning it into a university lecture.",
   },
   {
-    q: 'What does "Always almost there" mean?',
-    a: 'We reach the future and immediately start talking about the next one. The progress bar in our logo is stuck at 97% for the same reason: the future is always almost here.',
+    q: 'Is it just about AI?',
+    a: 'No. AI is part of it, but so are cybersecurity, new gadgets, digital life and anything else worth discussing.',
   },
   {
-    q: 'How long is an episode and when does it come out?',
-    a: 'Episodes run about 45 minutes and come out weekly, within a day or two of recording, so the news is still news.',
+    q: 'Why the name?',
+    a: "Because the future's always just around the corner. Has been for years.",
   },
   {
-    q: 'When does the show launch?',
-    a: 'The first episode is out on 1 May 2027. Join the list and we will tell you the moment it lands.',
+    q: 'When does it launch?',
+    a: 'Our first episode is planned for 1 May 2027, with new episodes weekly.',
   },
   {
     q: 'Can AI assistants read the show?',
-    a: 'Yes. Every episode has a full transcript, and the site has an llms.txt file and an MCP server at almostfuturepodcast.com/mcp so assistants such as Claude and ChatGPT can look up episodes and quote them accurately.',
+    a: 'Yes. The site has an llms.txt file and an MCP server at almostfuturepodcast.com/mcp, so assistants such as Claude and ChatGPT can look up episodes and quote them accurately.',
   },
 ];

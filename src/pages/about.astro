@@ -22,33 +22,27 @@ const page = { '@type': 'AboutPage', name: 'About Almost Future', url: `${site.u
       <p class="lead">{site.oneLiner}</p>
 
       <h2>What it is</h2>
-      <p>Almost Future is a weekly, conversational podcast about what is happening in technology, artificial intelligence and cybersecurity, and what it means for business and for the people we care about. Each episode takes three or four of the week's biggest stories and talks them through: how they actually work, who wins and who loses, and what a leader should do next.</p>
-      <p>The tone is closer to two friends with a newspaper open on the table than a news bulletin. Jovial but informed, never too serious, and always useful.</p>
+      <p>We're two mates who've spent years building technology, running businesses and trying to keep up with an industry that doesn't know when to stop. We've always had these conversations anyway. Someone sends a link, the other has an opinion, and before you know it we've lost an hour discussing whether it's brilliant, ridiculous or both. So we thought we'd record them.</p>
+      <p>No lectures. No pretending we know exactly what's going to happen next. Just two people who work in tech talking about why a story matters and whether the headlines are getting a bit carried away.</p>
 
       <h2>Why it's called Almost Future</h2>
-      <p>Every time the future arrives, we're already talking about the next one. Films set in "the future" feel dated the moment the year comes round. The progress bar in our logo is stuck at 97% for the same reason. The tagline says the rest: <em>always almost there.</em></p>
+      <p>We were promised flying cars, robot butlers and a four-day working week. Instead we've got AI writing our emails, cars that need software updates and fridges that apparently want to connect to Wi-Fi. Not that we're complaining. But every time we think we've caught up with the future, someone announces another one. The progress bar in our logo is stuck at 97% for the same reason: the last 3% is proving surprisingly difficult. <em>Always almost there.</em></p>
 
       <h2>The hosts</h2>
       {hosts.map((h) => (
         <section id={h.id}>
-          <h3>{h.name}: {h.role.toLowerCase()} ({h.city})</h3>
+          <h3>{h.name} ({h.city})</h3>
+          <p><em>{h.role}.</em></p>
           <p>{h.bio}</p>
-          <p><strong>On the show:</strong> {h.brings}</p>
+          <p>{h.brings}</p>
         </section>
       ))}
-      <p>Both hosts grew up in the West with Asian cultural roots. Family, duty to elders and children's futures are part of how they read every story.</p>
-
       <h2>Who it's for</h2>
-      <p>Senior business leaders with influence, not only the C-suite. People who want to grow, who worry about the future of their business, and who also worry about what technology is doing to the people they love: partners, elderly parents, children and society as a whole. We call that the blast radius, and every story comes back to it.</p>
+      <p>Anyone curious about where technology is heading. You don't need to know technology: curiosity is enough. We'll explain the technical bits without turning it into a university lecture.</p>
 
       <h2>How an episode works</h2>
-      <ul>
-        <li><strong>Cold open:</strong> one headline and a raw reaction.</li>
-        <li><strong>Three or four stories:</strong> never seven. Fewer, deeper.</li>
-        <li><strong>Two reads on each:</strong> Raj's engineering read and Tez's entrepreneurial read, then what it means for the people around you.</li>
-        <li><strong>Sometimes, Hype or Here:</strong> a one-word call each. Hype means talked up and not real yet. Here means it's real and already changing business or life.</li>
-      </ul>
-      <p>Episodes run about {site.lengthMinutes} minutes and are published weekly, within a day or two of recording. The first episode is out on {site.launchLabel}.</p>
+      <p>Each week, we pick a handful of stories from technology, AI and cybersecurity. Raj asks how it actually works: the engineering, the technical claims and whether it stands up. Tez asks what the point is: the opportunities, the commercial reality and what it means for the people using it. Then we get into everything else.</p>
+      <p>Episodes run about {site.lengthMinutes} minutes, usually on topic. Our first episode is planned for {site.launchLabel}, with new episodes weekly.</p>
 
       <h2>Follow</h2>
       <ul>{socials.map((s) => <li><a href={s.href} rel="me noopener" target="_blank">{s.name}: {s.handle}</a></li>)}</ul>

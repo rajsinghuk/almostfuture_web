@@ -8,26 +8,27 @@ import { getEpisodes, episodePath, episodeLabel, formatDate } from '../data/epis
 const episodes = (await getEpisodes()).slice(0, 5);
 const launched = new Date() >= new Date(site.launch);
 
-// The format, as a conversation. Raj is the engineering voice, Tez the entrepreneurial one.
+// The format, as a conversation. Raj asks how it works; Tez asks what the point is.
 const chat = [
-  { who: 'raj', name: 'Raj', text: 'Did you see that?' },
-  { who: 'tez', name: 'Tez', text: "Yeah, it's wild, right? Who's actually making money from it?" },
-  { who: 'raj', name: 'Raj', text: "Okay, but here's how it really works under the hood..." },
-  { who: 'tez', name: 'Tez', text: 'So what does a CEO do about it on Monday?' },
-  { who: 'you', name: 'You, listening in', text: '...and what does it mean for my kids? My mum?' },
+  { who: 'raj', name: 'Raj', text: 'Did you see this?' },
+  { who: 'tez', name: 'Tez', text: "I did. Brilliant, ridiculous, or both?" },
+  { who: 'raj', name: 'Raj', text: "Hang on, how does it actually work, though?" },
+  { who: 'tez', name: 'Tez', text: "Fine. But what's the point?" },
+  { who: 'you', name: 'You, listening in', text: '...and what does it mean for the rest of us?' },
 ];
 
+// Loose on purpose: no fixed number of stories, no rigid segment order.
 const order = [
-  { t: '0:00', h: 'Cold open', p: 'One headline, one raw reaction. "Did you see that?"' },
-  { t: '0:30', h: 'Three or four stories', p: "Never seven. Fewer stories, deeper. The week's biggest moves in tech, AI and cyber." },
-  { t: '5:00', h: 'Two reads on each', p: 'Raj on how it works and what is hype. Tez on who wins, who loses and what to do.' },
-  { t: '42:00', h: 'Hype or Here', p: 'Sometimes, a one-word call each. Disagreeing is half the fun.', opt: true },
+  { t: 'First', h: 'Did you see this?', p: 'Whatever caught our attention this week.' },
+  { t: 'Then', h: 'A handful of stories', p: 'Technology, AI and cybersecurity. The ones that made us curious, or left us wondering what on earth someone was thinking.' },
+  { t: 'Each one', h: 'Two different takes', p: "How does it actually work? And what's the point?" },
+  { t: 'After that', h: 'Everything else', p: "Opinions, disagreements and the occasional prediction that ages terribly. We'll keep those in." },
 ];
 
 const rings = [
-  { r: 70, label: 'Your business' },
+  { r: 70, label: 'Your work' },
   { r: 110, label: 'Your team' },
-  { r: 150, label: 'Your partner' },
+  { r: 150, label: 'Your home' },
   { r: 188, label: 'Your parents' },
   { r: 230, label: 'Your kids' },
   { r: 272, label: 'Society' },
@@ -46,12 +47,14 @@ const faqSchema = {
       <h1 class="hero__word" data-split-chars>Almost Future</h1>
       <p class="hero__podcast" data-reveal>PODCAST</p>
       <p class="hero__tag" data-reveal>{site.tagline}</p>
-      <p class="lead" data-reveal>
-        An engineer and an entrepreneur talk through the week in tech and AI, and what it means for your business and the people you love.
+      <p class="lead hero__lead" data-reveal>Two mates. A lot of tech. Plenty to argue about.</p>
+      <p class="hero__copy" data-reveal>
+        Every week, we get together to talk about what's happening in technology, AI, cybersecurity and whatever else is supposed to change the world.
+        Some of it's genuinely exciting. Some of it's slightly terrifying. And some of it makes you wonder who's actually thought this through.
       </p>
       <div class="btns" data-reveal>
-        <a class="btn btn--hot" href="#newsletter"><Icon name="mail" size={18} /> Get episode one first</a>
-        <a class="btn btn--ghost" href="#idea">What's the show? <Icon name="arrow" size={18} /></a>
+        <a class="btn btn--hot" href="#newsletter"><Icon name="mail" size={18} /> Get episode one</a>
+        <a class="btn btn--ghost" href="#hosts">Meet the hosts <Icon name="arrow" size={18} /></a>
       </div>
       <p class="hero__meta" data-reveal>Weekly · About 45 minutes · {launched ? 'New episodes every week' : <>First episode <b>{site.launchLabel}</b></>}</p>
     </div>
@@ -62,10 +65,12 @@ const faqSchema = {
   <section class="chapter" data-chapter data-scene="cruise" id="format">
     <div class="inner chat">
       <div>
-        <p class="kicker">A conversation, not a presentation</p>
+        <p class="kicker">The idea</p>
         <h2>Pull up a chair. <em>We're already talking.</em></h2>
-        <p class="lead">Two friends who build tech for a living, a newspaper open on the table, and the week's biggest stories in AI and tech.</p>
-        <p>Not a panel. Not a lecture. Raj and Tez talk to each other; you listen in. Jovial but informed, the odd curse when the moment calls for it, and you always walk away having learned something.</p>
+        <p class="lead">We're two mates who've spent years building technology, running businesses and trying to keep up with an industry that doesn't know when to stop.</p>
+        <p>We've always had these conversations anyway. Someone sends a link, the other has an opinion, and before you know it we've lost an hour discussing whether it's brilliant, ridiculous or both. So we thought we'd record them.</p>
+        <p>No lectures. No pretending we know exactly what's going to happen next. Just two people who work in tech talking about why a story matters and whether the headlines are getting a bit carried away.</p>
+        <p>You're welcome to listen in.</p>
       </div>
       <div class="chat__thread" data-chat aria-label="An example of how the hosts talk">
         {chat.map((c) => (
@@ -78,34 +83,37 @@ const faqSchema = {
   <!-- 3. The idea: 97% -->
   <section class="chapter" data-chapter data-scene="horizon" id="idea">
     <div class="inner">
-      <p class="kicker">Why "Almost Future"</p>
-      <p class="manifesto" data-scrub-words data-hot="future next almost">
-        Every year the future arrives, and every year we're already talking about the next one. Flying cars. Robot butlers. AGI by Tuesday. We are always almost there.
+      <p class="kicker">Why the name?</p>
+      <h2>The future's nearly here. <em>Again.</em></h2>
+      <p class="manifesto" data-scrub-words data-hot="flying robot four-day">
+        We were promised flying cars, robot butlers and a four-day working week.
       </p>
+      <p class="lead">Instead we've got AI writing our emails, cars that need software updates and fridges that apparently want to connect to Wi-Fi.</p>
+      <p class="lead">Not that we're complaining. Some of this stuff is incredible. But every time we think we've caught up with the future, someone announces another one. That's why we're Almost Future. Always almost there.</p>
       <div class="p97 p97--big" data-p97 role="img" aria-label="A progress bar filling to 97 percent and stopping">
         <span class="track"><span class="fill"></span></span><b class="pct" data-p97-num>97%</b>
       </div>
-      <p class="p97__note">This bar will never reach 100%. Neither will the future. That's the show.</p>
+      <p class="p97__note">The last 3% is proving surprisingly difficult.</p>
     </div>
   </section>
 
   <!-- 4. How an episode works -->
   <section class="chapter" data-chapter data-scene="cruise" id="episode-format">
     <div class="inner">
-      <p class="kicker">Inside an episode</p>
-      <h2>An open newspaper, <em>45 minutes</em>, every week.</h2>
-      <p class="lead">Recorded at the end of the week, out within a day or two, so the news is still news.</p>
+      <p class="kicker">The format</p>
+      <h2>A few big stories. <em>Two different takes.</em></h2>
+      <p class="lead">Each week, we pick a handful of stories from technology, AI and cybersecurity. The ones that caught our attention, made us curious or left us wondering what on earth someone was thinking.</p>
       <ol class="order" data-order>
         {order.map((o) => (
           <li><span class="t">{o.t}</span><h3>{o.h}{o.opt && <span class="opt">sometimes</span>}</h3><p>{o.p}</p></li>
         ))}
       </ol>
       <div class="timeline" aria-hidden="true"><i data-timeline></i></div>
-      <div class="timeline__labels" aria-hidden="true"><span>0:00</span><span>45:00</span></div>
+      <div class="timeline__labels" aria-hidden="true"><span>Start</span><span>About 45 minutes</span></div>
       <div class="reads">
-        <div class="read" data-reveal><span>Raj</span><b>The engineering read</b><p>How does this actually work? What is real, what is hype, and what would it take to build or break?</p></div>
-        <div class="read" data-reveal><span>Tez</span><b>The entrepreneurial read</b><p>Who wins, who loses, where is the opportunity, and what should a leader do about it?</p></div>
-        <div class="read" data-reveal><span>Both</span><b>The blast radius</b><p>What does it mean for the people around you? Every story comes back to that.</p></div>
+        <div class="read" data-reveal><span>Raj asks</span><b>How does it actually work?</b><p>The engineering, the technical claims, and whether it stands up.</p></div>
+        <div class="read" data-reveal><span>Tez asks</span><b>But what's the point?</b><p>The opportunities, the commercial reality and what it means for the people using it.</p></div>
+        <div class="read" data-reveal><span>Then</span><b>Everything else</b><p>There'll be opinions, disagreements and probably the occasional prediction that ages terribly. We'll keep those in.</p></div>
       </div>
     </div>
   </section>
@@ -114,7 +122,7 @@ const faqSchema = {
   <section class="chapter" data-chapter data-scene="sunset" id="blast-radius">
     <div class="inner blast">
       <svg class="rings" viewBox="-310 -310 620 620" data-rings role="img" aria-labelledby="rings-title">
-        <title id="rings-title">Concentric rings: a tech story at the centre, rippling out to your business, team, partner, parents, kids and society</title>
+        <title id="rings-title">Concentric rings: a tech story at the centre, rippling out to your work, team, home, parents, kids and society</title>
         {rings.map((r, i) => (
           <g class="ring" data-i={i}>
             <circle r={r.r} />
@@ -125,16 +133,11 @@ const faqSchema = {
         <text class="core-label" x="0" y="5" text-anchor="middle">THE STORY</text>
       </svg>
       <div>
-        <p class="kicker">The blast radius</p>
-        <h2>It's never just about <em>the business.</em></h2>
-        <p class="lead">You lead a company. You also have a partner, parents getting older and kids growing up in a world nobody has a manual for.</p>
-        <ul class="blast__list">
-          <li><b>Your business</b><span>What to adopt, what to defend against, what happens to your people.</span></li>
-          <li><b>Your partner</b><span>Careers changing under them, privacy, screens at home.</span></li>
-          <li><b>Your parents</b><span>Scams and deepfakes, AI in care and health, being left behind.</span></li>
-          <li><b>Your kids</b><span>School, careers that may not exist yet, growing up online.</span></li>
-          <li><b>Society</b><span>Work, trust, democracy, and the kind of world we are building.</span></li>
-        </ul>
+        <p class="kicker">Why listen?</p>
+        <h2>It's not just about <em>the technology.</em></h2>
+        <p class="lead">We love a clever bit of engineering and anything that makes us ask, "How the hell did they do that?"</p>
+        <p>But the interesting questions are usually what happens next. Does it change how we work? Make life easier? Create a new problem? Should anyone be paying attention?</p>
+        <p>We won't always have the answers. That's rather the point.</p>
       </div>
     </div>
   </section>
@@ -143,8 +146,9 @@ const faqSchema = {
   <section class="chapter" data-chapter data-scene="dusk" id="hosts">
     <div class="inner">
       <p class="kicker">Who we are</p>
-      <h2>One engineer. One entrepreneur. <em>One ocean apart.</em></h2>
-      <p class="lead">Practitioners, not commentators. We build and deploy this stuff for a living, and we argue about it for fun.</p>
+      <h2>One in Manchester. One in Toronto. <em>Both have opinions.</em></h2>
+      <p class="lead">We've known each other for years, worked in technology for most of our adult lives and somehow still find new things to disagree about. We're friends first, tech people second. Well, most days.</p>
+      <p>We're both in the industry, so we've usually got an opinion. Occasionally, they're even the same opinion.</p>
       <div class="hosts">
         {/* Tez on the left, Raj on the right, matching the logo mark (left head Tez, right head Raj). */}
         {['tez', 'raj'].map((id) => hosts.find((x) => x.id === id)!).map((h) => (
@@ -169,9 +173,9 @@ const faqSchema = {
         <span>Toronto</span>
       </div>
       <div class="traits">
-        <div data-reveal><b>Transatlantic</b><p>North American and British reads on the same story, five hours apart.</p></div>
-        <div data-reveal><b>Western-raised, Asian roots</b><p>Family, duty to our elders and our kids' futures are part of the lens, not an afterthought.</p></div>
-        <div data-reveal><b>Builders</b><p>We ship software, run companies and use AI daily. If it's hype, we'll say so.</p></div>
+        <div data-reveal><b>One ocean apart</b><p>A British take and a North American take on the same story, five hours apart.</p></div>
+        <div data-reveal><b>Friends first</b><p>We were having these conversations long before anyone pressed record.</p></div>
+        <div data-reveal><b>We build this stuff</b><p>Software, businesses and the AI we use every day. If it's hype, we'll say so.</p></div>
       </div>
     </div>
   </section>
@@ -184,7 +188,8 @@ const faqSchema = {
         <div class="countdown">
           <div>
             <h2>Episode one is <em>97% ready.</em></h2>
-            <p class="lead">The first episode lands on {site.launchLabel}. Every episode gets its own page with the full transcript, the sources and the hosts' takes.</p>
+            <p class="lead">About 45 minutes. Usually on topic. A few stories worth talking about, a couple of different perspectives and whatever rabbit hole we end up down. Episode one is planned for {site.launchLabel}.</p>
+            <p>No endless introductions. No pretending every announcement will revolutionise humanity. And definitely no PowerPoint.</p>
           </div>
           <div>
             <div class="countdown__n" data-countdown={site.launch}>&nbsp;</div>
@@ -214,7 +219,8 @@ const faqSchema = {
     <div class="inner signup panel">
       <p class="kicker" style="justify-content:center">The list</p>
       <h2>Be there <em>before the future is.</em></h2>
-      <p class="lead">Each new episode, the transcript and the one thing worth doing on Monday. One email a week. No spam, unsubscribe any time.</p>
+      <p class="lead">A weekly email when a new episode drops, with links to the stories we covered and anything else worth sharing.</p>
+      <p>That's it. We're not going to send you a 14-part email sequence about unlocking your potential. One email a week. Unsubscribe whenever you like.</p>
       <Signup />
     </div>
   </section>
