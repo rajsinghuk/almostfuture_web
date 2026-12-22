@@ -13,8 +13,10 @@ interface Props {
   ogType?: 'website' | 'article' | 'video.episode';
   /** Skip the scroll-driven horizon canvas (plain reading pages keep it static). */
   calm?: boolean;
+  /** Keep this page out of search even after launch (thank-you and 404 pages). */
+  noindex?: boolean;
 }
-const { title = site.title, description = site.description, schema = [], ogType = 'website', calm = false } = Astro.props;
+const { title = site.title, description = site.description, schema = [], ogType = 'website', calm = false, noindex = false } = Astro.props;
 const pageUrl = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.jpg', Astro.site);
 
@@ -59,7 +61,7 @@ const seriesSchema = {
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {!site.indexable && <meta name="robots" content="noindex, nofollow, noarchive" />}
+    {(!site.indexable || noindex) && <meta name="robots" content="noindex, nofollow, noarchive" />}
     <link rel="canonical" href={pageUrl} />
     <link rel="preload" href={montserratUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />

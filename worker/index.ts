@@ -17,10 +17,12 @@ interface Env {
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
-    if (url.hostname.startsWith('www.')) {
-      url.hostname = url.hostname.slice(4);
-      return Response.redirect(url.href, 301);
-    }
+    // One canonical URL per page, in a single permanent hop: no www, and a trailing slash on
+    // page paths (not files like /rss.xml, and not the /mcp and /api endpoints).
+    let move = false;
+    if (url.hostname.startsWith('www.')) { url.hostname = url.hostname.slice(4); move = true; }
+    if ((req.method === 'GET' || req.method === 'HEAD') && needsSlash(url.pathname)) { url.pathname += '/'; move = true; }
+    if (move) return Response.redirect(url.href, 301);
     const preview = env.PREVIEW !== 'off';
     const stop = await gate(req, preview, env.PREVIEW_PASSWORD);
     if (stop) return stop;
@@ -28,6 +30,12 @@ export default {
     return preview ? noindex(res) : res;
   },
 } satisfies ExportedHandler<Env>;
+
+function needsSlash(path: string): boolean {
+  if (path.endsWith('/')) return false;
+  if (path === '/mcp' || path.startsWith('/api/') || path.startsWith('/__')) return false;
+  return !path.slice(path.lastIndexOf('/') + 1).includes('.');
+}
 
 function route(req: Request, env: Env, url: URL): Promise<Response> {
   if (url.pathname === '/mcp' || url.pathname.startsWith('/mcp/')) return mcp(req, env);
