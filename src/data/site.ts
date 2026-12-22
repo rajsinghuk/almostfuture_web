@@ -43,8 +43,8 @@ export const hosts = [
     short: 'Raj',
     role: 'The one who wants to know how it actually works',
     city: 'Toronto',
-    bio: 'Raj has been writing code since he was sixteen and has built and run businesses across the UK, Ireland and Canada. He still works hands-on with data, products and AI. When someone says a product will change everything, he wants to know if the claims stand up.',
-    brings: "He'll usually go and check.",
+    bio: "Raj has been writing code since he was sixteen and somehow ended up running businesses in the UK, Ireland and Canada. He's still hands-on with data, product and AI agents, mostly because he can't help himself. When someone says a new product will change everything, he wants to know how it works and whether the claims stand up.",
+    brings: 'He\'s also the one most likely to say "hang on, that can\'t be right", and then go and check.',
     links: [
       { label: 'rajsingh.co.uk', href: 'https://www.rajsingh.co.uk' },
       { label: 'LinkedIn', href: 'https://www.linkedin.com/in/rajsinghuk' },
