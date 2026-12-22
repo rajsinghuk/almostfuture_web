@@ -48,14 +48,14 @@ const faqSchema = {
       <p class="hero__podcast" data-reveal>PODCAST</p>
       <p class="hero__tag" data-reveal>{site.tagline}</p>
       <p class="lead hero__lead" data-reveal>Two mates. A lot of tech. Plenty to argue about.</p>
+      <div class="btns hero__btns" data-reveal>
+        <a class="btn btn--hot" href="#newsletter"><Icon name="mail" size={18} /> Get episode one</a>
+        <a class="btn btn--ghost" href="#hosts">Meet the hosts <Icon name="arrow" size={18} /></a>
+      </div>
       <p class="hero__copy" data-reveal>
         Every week, we get together to talk about what's happening in technology, AI, cybersecurity and whatever else is supposed to change the world.
         Some of it's genuinely exciting. Some of it's slightly terrifying. And some of it makes you wonder who's actually thought this through.
       </p>
-      <div class="btns" data-reveal>
-        <a class="btn btn--hot" href="#newsletter"><Icon name="mail" size={18} /> Get episode one</a>
-        <a class="btn btn--ghost" href="#hosts">Meet the hosts <Icon name="arrow" size={18} /></a>
-      </div>
       <p class="hero__meta" data-reveal>Weekly · About 45 minutes · {launched ? 'New episodes every week' : <>First episode <b>{site.launchLabel}</b></>}</p>
     </div>
     <span class="cue" aria-hidden="true">Scroll</span>

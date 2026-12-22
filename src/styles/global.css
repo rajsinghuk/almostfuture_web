@@ -126,7 +126,7 @@ html:not(.no-js):not(.reduced) .hero__mark, html:not(.no-js):not(.reduced) .hero
 .hero .lead { margin: 0 auto 30px; max-width: 34ch; }
 .hero .hero__lead { margin-bottom: 10px; color: #fff; font-weight: 600; }
 .hero__copy { margin: 0 auto 8px; max-width: 46ch; color: var(--muted); font-size: clamp(15px, 1.2vw, 17px); line-height: 1.55; }
-.hero__copy + .btns { margin-top: 20px; }
+.hero .hero__btns { margin: 18px 0 22px; }
 .hero .btns { justify-content: center; }
 .hero__meta { margin-top: 26px; font-size: 14px; color: var(--muted); letter-spacing: .04em; }
 .hero__meta b { color: var(--amber); font-weight: 650; }
