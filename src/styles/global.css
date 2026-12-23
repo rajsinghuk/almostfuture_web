@@ -251,12 +251,19 @@ html:not(.no-js):not(.reduced) .hero__mark, html:not(.no-js):not(.reduced) .hero
 
 /* ---------- socials ---------- */
 .follow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 30px; }
-.follow a { display: grid; gap: 10px; padding: 24px; border-radius: var(--radius); border: 1px solid var(--line); background: rgba(11,16,51,.55); text-decoration: none; transition: border-color .25s, transform .25s; }
+.follow a { display: grid; gap: 10px; padding: 24px; min-width: 0; border-radius: var(--radius); border: 1px solid var(--line); background: rgba(11,16,51,.55); text-decoration: none; transition: border-color .25s, transform .25s; }
 .follow a:hover { border-color: var(--orange); transform: translateY(-3px); color: inherit; }
 .follow .icon { color: var(--orange); width: 30px; height: 30px; }
 .follow b { font-family: var(--display); color: var(--white); font-size: 18px; }
-.follow span { color: var(--muted); font-size: 14px; }
-@media (max-width: 860px) { .follow { grid-template-columns: 1fr 1fr; } }
+.follow span { color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+/* minmax(0, 1fr): long handles wrap inside the card instead of pushing the grid off screen. */
+@media (max-width: 860px) { .follow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Phones: one compact row per network, icon on the left, so the handles never break mid-word. */
+@media (max-width: 480px) {
+  .follow { grid-template-columns: 1fr; gap: 10px; }
+  .follow a { grid-template-columns: auto 1fr; column-gap: 16px; row-gap: 2px; align-items: center; padding: 16px 18px; }
+  .follow .icon { grid-row: span 2; width: 26px; height: 26px; }
+}
 
 /* ---------- reading pages (episode, about, ai) ---------- */
 .page { padding: 140px var(--gutter) 80px; }
